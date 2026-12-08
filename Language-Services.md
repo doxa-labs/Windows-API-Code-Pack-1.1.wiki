@@ -10,10 +10,10 @@ Extended Linguistic Services (ELS) is built into Windows. It detects the languag
 using Microsoft.WindowsAPICodePack.ExtendedLinguisticServices;
 
 var service = new MappingService(MappingAvailableServices.LanguageDetection);
-using (MappingPropertyBag bag = service.RecognizeText("Bugün hava çok güzel.", null))
+using (MappingPropertyBag bag = service.RecognizeText("The weather is very nice today.", null))
 {
     string[] languages = bag.GetResultRanges()[0].FormatData(new StringArrayFormatter());
-    Console.WriteLine(string.Join(", ", languages));   // most likely first: "tr, sv"
+    Console.WriteLine(string.Join(", ", languages));   // most likely first: "en", then "af", "hu", "nl"
 }
 ```
 
